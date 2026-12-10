@@ -1,0 +1,6 @@
+@cs_OYR6UB_HostAddress = http://localhost:5073
+
+GET {{cs_OYR6UB_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

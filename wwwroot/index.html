@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FutóNapló</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="fejlec">
+        <h1>FutóNapló</h1>
+        <nav>
+            <a href="#naplo">Napló</a>
+            <a href="#elorejelzes">Előrejelzés</a>
+            <a href="#varos">A futó városa</a>
+        </nav>
+    </header>
+
+    <main class="racs">
+        <div class="bal">
+        <aside class="kartya" id="futoPanel">
+            <label for="futoValaszto">Futó</label>
+            <select id="futoValaszto"></select>
+
+            <div id="futoAdatok"></div>
+
+            <form id="atnevezesForm" class="sor">
+                <input id="ujNev" type="text" placeholder="Új név" />
+                <button type="submit">Átnevezés</button>
+            </form>
+
+            <h3>Cipők elhasználtsága</h3>
+            <div id="cipoLista"></div>
+        </aside>
+        <section class="kartya" id="elorejelzes">
+            <h2>Versenyidő-előrejelzés</h2>
+            <div id="elorejelzesTartalom"></div>
+        </section>
+        </div>
+
+        <section class="kartya" id="naplo">
+            <h2>Edzések</h2>
+            <div class="sor">
+                <input id="szuro" type="search" placeholder="Keresés a megjegyzésben…" />
+                <select id="rendezes">
+                    <option value="datum">Dátum szerint</option>
+                    <option value="tav">Táv szerint</option>
+                    <option value="tempo">Tempó szerint</option>
+                </select>
+            </div>
+            <div id="cimkek" class="cimkek"></div>
+
+            <div class="tablatarto">
+            <table>
+                <thead>
+                    <tr><th>Dátum</th><th>Táv (km)</th><th>Idő</th><th>Tempó</th><th>Pulzus</th><th>Megjegyzés</th><th></th></tr>
+                </thead>
+                <tbody id="edzesTabla"></tbody>
+            </table>
+            </div>
+
+            <h3 id="urlapCim">Új edzés</h3>
+            <form id="edzesForm" class="urlap">
+                <input type="hidden" id="edzesSk" />
+                <label>Dátum <input id="datum" type="date" required /></label>
+                <label>Táv (km) <input id="tav" type="number" step="0.01" min="0.1" required /></label>
+                <label>Idő (óó:pp:mm) <input id="ido" type="text" placeholder="00:45:30" required /></label>
+                <label>Átlagpulzus <input id="pulzus" type="number" min="40" max="230" /></label>
+                <label>Cipő <select id="cipo"></select></label>
+                <label class="szeles">Megjegyzés <input id="megjegyzes" type="text" placeholder="Laza kör #laza" /></label>
+                <div class="sor szeles">
+                    <button type="submit">Mentés</button>
+                    <button type="button" id="megse" class="masodlagos">Mégse</button>
+                </div>
+                <p id="hiba" class="hiba"></p>
+            </form>
+        </section>
+
+
+        <section class="kartya" id="varos">
+            <h2>A futó városa</h2>
+            <div id="varosTartalom"><p class="halvany">Válassz futót…</p></div>
+        </section>
+    </main>
+
+    <script src="hozott.js"></script>
+    <script src="vizsga.js"></script>
+</body>
+</html>

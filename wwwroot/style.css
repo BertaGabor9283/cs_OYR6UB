@@ -1,0 +1,104 @@
+:root {
+    --hatter: #f4f6f3;
+    --kartya: #ffffff;
+    --szoveg: #1d2a24;
+    --halvany: #6b7a72;
+    --fo: #1f7a4d;
+    --fo-sotet: #155a38;
+    --veszely: #b3261e;
+    --keret: #dde3de;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--hatter);
+    color: var(--szoveg);
+}
+
+.fejlec {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background: var(--fo);
+    color: #fff;
+}
+.fejlec h1 { margin: 0; font-size: 1.4rem; }
+.fejlec nav a { color: #fff; margin-left: 16px; text-decoration: none; }
+.fejlec nav a:hover { text-decoration: underline; }
+
+
+.racs{
+    display: grid;
+    grid-template-columns:280px 1fr; 
+    gap:16px; 
+    padding: 16px 24px; 
+    max-width:1300px; 
+    margin: 0 auto;
+
+}
+.bal { display: flex; flex-direction: column; gap: 16px; }
+#varos { grid-column: 1 / -1; }
+#varosTartalom img { float: left; max-width: 220px; margin: 0 16px 8px 0; border-radius: 8px; }
+@media (max-width: 800px) {
+    .racs { grid-template-columns: 1fr; }
+}
+.racs { align-items: start; }
+
+.kartya {
+    background: var(--kartya);
+    border: 1px solid var(--keret);
+    border-radius: 10px;
+    padding: 16px;
+}
+.kartya h2 { margin-top: 0; font-size: 1.15rem; }
+.kartya h3 { font-size: 1rem; margin-bottom: 8px; }
+
+.sor { display: flex; gap: 8px; margin: 8px 0; }
+.sor > input, .sor > select { flex: 1; min-width: 0; }
+
+input, select, button {
+    font: inherit;
+    padding: 6px 10px;
+    border: 1px solid var(--keret);
+    border-radius: 6px;
+}
+button { background: var(--fo); color: #fff; border: none; cursor: pointer; }
+button:hover { background: var(--fo-sotet); }
+button.masodlagos { background: #e7ece8; color: var(--szoveg); }
+button.torles { background: transparent; color: var(--veszely); padding: 2px 6px; }
+
+.tablatarto { max-height: 420px; overflow-y: auto; margin-bottom: 8px; }
+thead th { position: sticky; top: 0; background: var(--kartya); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--keret); }
+th { color: var(--halvany); font-weight: 600; }
+tbody tr:hover { background: #f0f5f1; cursor: pointer; }
+
+.cimkek { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.cimke {
+    background: #e3f1e9; color: var(--fo-sotet);
+    border-radius: 999px; padding: 2px 10px; font-size: 0.85rem; cursor: pointer;
+}
+.cimke.aktiv { background: var(--fo); color: #fff; }
+
+.urlap { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+.urlap label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--halvany); }
+.urlap .szeles { grid-column: 1 / -1; }
+.hiba { color: var(--veszely); grid-column: 1 / -1; margin: 0; }
+
+.savtarto { background: #e7ece8; border-radius: 4px; height: 8px; margin: 4px 0 10px; }
+.sav { background: var(--fo); height: 100%; border-radius: 4px; }
+.sav.kopott { background: var(--veszely); }
+
+.halvany { color: var(--halvany); }
+
+.elorejelzes-racs {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px;
+}
+.elorejelzes-racs div {
+    background: #f0f5f1; border-radius: 8px; padding: 8px; text-align: center;
+}
